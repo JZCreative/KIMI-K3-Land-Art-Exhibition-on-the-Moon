@@ -1,0 +1,288 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 240 5.9% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 5.9% 10%;
+    --radius: 0.625rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 5.9% 10%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 240 4.9% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+/* ------------------------------------------------------------------ */
+/* 静海纪元 · 覆盖层设计系统                                              */
+/* ------------------------------------------------------------------ */
+
+:root {
+  --lx-black: #07070a;
+  --lx-moon: #8a8578;
+  --lx-moon-deep: #55524b;
+  --lx-amber: #d8a24a;
+  --lx-earth: #6a9fd8;
+  --lx-bone: #e9e4d8;
+  --lx-line: rgba(233, 228, 216, 0.14);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: var(--lx-black);
+  overflow: hidden;
+}
+
+.lx-root {
+  position: fixed;
+  inset: 0;
+  background: var(--lx-black);
+  color: var(--lx-bone);
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.lx-canvas-wrap {
+  position: absolute;
+  inset: 0;
+}
+
+.lx-canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.lx-canvas-wrap canvas:active {
+  cursor: grabbing;
+}
+
+.lx-serif {
+  font-family: Georgia, 'Songti SC', 'STSong', 'SimSun', serif;
+}
+
+.lx-caps {
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.lx-hairline {
+  height: 1px;
+  background: var(--lx-line);
+  border: none;
+}
+
+/* ---------- 3D 展品标注 ---------- */
+
+.label-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.art-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  opacity: 0;
+  transition: opacity 0.18s linear;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.art-label-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--lx-amber);
+  box-shadow:
+    0 0 10px rgba(216, 162, 74, 1),
+    0 0 22px rgba(216, 162, 74, 0.55);
+  flex: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.art-label-text {
+  position: relative;
+  margin-left: 20px;
+  margin-top: -8px;
+  padding: 3px 10px 5px 12px;
+  cursor: pointer;
+  pointer-events: auto;
+  white-space: nowrap;
+  background: rgba(7, 7, 10, 0.68);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(240, 234, 220, 0.14);
+  border-radius: 2px;
+}
+
+/* 引线 */
+.art-label-text::before {
+  content: '';
+  position: absolute;
+  left: -20px;
+  top: 12px;
+  width: 20px;
+  height: 1px;
+  background: rgba(240, 234, 220, 0.75);
+}
+.art-label-text::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: -2px;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    rgba(240, 234, 220, 0.75),
+    rgba(240, 234, 220, 0)
+  );
+}
+
+.art-label-zh {
+  font-family: Georgia, 'Songti SC', serif;
+  font-size: 17px;
+  letter-spacing: 0.12em;
+  color: #f2ede2;
+  text-shadow:
+    0 1px 10px rgba(0, 0, 0, 1),
+    0 0 24px rgba(0, 0, 0, 0.8);
+  padding-left: 2px;
+}
+
+.art-label-en {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: rgba(240, 234, 220, 0.78);
+  margin-top: 3px;
+  padding-left: 2px;
+  text-transform: uppercase;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+}
+
+.art-label.active .art-label-zh {
+  color: var(--lx-amber);
+}
+.art-label.active .art-label-dot {
+  background: #ffe2ae;
+  box-shadow: 0 0 14px rgba(255, 226, 174, 1);
+}
+
+/* ---------- 覆盖层通用 ---------- */
+
+.lx-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.lx-overlay > * {
+  pointer-events: auto;
+}
+
+.lx-panel-bg {
+  background: rgba(7, 7, 10, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--lx-line);
+}
+
+.lx-fade-up {
+  animation: lxFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes lxFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lx-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.lx-scroll::-webkit-scrollbar-thumb {
+  background: rgba(233, 228, 216, 0.18);
+  border-radius: 2px;
+}
