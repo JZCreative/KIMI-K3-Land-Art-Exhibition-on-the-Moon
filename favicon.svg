@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#07070a"/>
+  <!-- 月面地平线 -->
+  <path d="M6 46 Q 20 40 32 44 T 58 42 L 58 58 L 6 58 Z" fill="#55524b"/>
+  <!-- 石柱阵 -->
+  <g fill="#8a8578">
+    <rect x="14" y="30" width="4" height="14" rx="1"/>
+    <rect x="24" y="26" width="4" height="16" rx="1"/>
+    <rect x="36" y="26" width="4" height="16" rx="1"/>
+    <rect x="46" y="30" width="4" height="14" rx="1"/>
+  </g>
+  <!-- 缝隙光束 -->
+  <line x1="32" y1="18" x2="32" y2="42" stroke="#d8a24a" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <!-- 地球 -->
+  <circle cx="32" cy="13" r="6" fill="#6a9fd8"/>
+  <path d="M28 11 Q 31 14 30 17 M 33 9 Q 36 12 35 15" stroke="#bfe0ff" stroke-width="1" fill="none" opacity="0.8"/>
+</svg>
